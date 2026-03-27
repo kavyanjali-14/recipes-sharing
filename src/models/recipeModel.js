@@ -15,7 +15,7 @@ const Recipe = sequelize.define('Recipe', {
     tableName: 'recipes'
 });
 
-sequelize.sync({ force: true })   // 🔥 only first time
+sequelize.sync()  
     .then(() => console.log("Table created correctly"))
     .catch(err => console.error(err));
 

@@ -3,7 +3,7 @@ const router = express.Router();
 const service = require('../services/recipeService');
 const multer = require('multer');
 
-// Image upload setup
+
 const storage = multer.diskStorage({
     destination: 'uploads/',
     filename: (req, file, cb) => {
@@ -12,12 +12,10 @@ const storage = multer.diskStorage({
 });
 const upload = multer({ storage });
 
-// Default → redirect to search
+
 router.get('/', (req, res) => {
     res.redirect('/search');
 });
-
-// Search page
 router.get('/search', async (req, res) => {
     let recipes;
 
@@ -30,13 +28,11 @@ router.get('/search', async (req, res) => {
     res.render('index', { recipes });
 });
 
-// Recipe view
 router.get('/recipe/:id', async (req, res) => {
     const recipe = await service.getById(req.params.id);
     res.render('recipe', { recipe });
 });
 
-// Upload page
 router.get('/upload', (req, res) => {
     res.render('upload');
 });
@@ -47,7 +43,7 @@ router.post('/upload', upload.single('image'), async (req, res) => {
         ? req.body.ingredients.join(', ')
         : req.body.ingredients;
 
-    const instructions = req.body.instructions.replace(/\n/g, ' '); // ✅ fix
+    const instructions = req.body.instructions.replace(/\n/g, ' '); 
 
     const data = {
         title: req.body.title,
