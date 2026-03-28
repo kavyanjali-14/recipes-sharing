@@ -7,9 +7,21 @@
         body {
             margin: 0;
             font-family: Arial, sans-serif;
-
-            background: linear-gradient(135deg, #f6d365, #fda085);
             height: 100vh;
+
+          
+            background: url('https://images.unsplash.com/photo-1543353071-873f17a7a088') no-repeat center center/cover;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: blur(10px);
+            background: rgba(0,0,0,0.4);
+            z-index: 0;
         }
 
         .container {
@@ -17,14 +29,19 @@
             justify-content: center;
             align-items: center;
             height: 100%;
+            position: relative;
+            z-index: 1;
         }
 
+
         .card {
-            background: white;
+            background: rgba(255, 255, 255, 0.2);
             padding: 30px;
             border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
             width: 900px;
+            color: white;
         }
 
         h2 {
@@ -36,18 +53,21 @@
             display: flex;
             gap: 30px;
             justify-content: space-between;
+            flex-wrap: wrap;
         }
 
         .section {
             flex: 1;
+            min-width: 250px;
         }
 
         input, textarea {
             width: 100%;
             padding: 10px;
             border-radius: 8px;
-            border: 1px solid #ccc;
+            border: none;
             margin-bottom: 10px;
+            outline: none;
         }
 
         textarea {
@@ -55,7 +75,8 @@
         }
 
         input[type="file"] {
-            border: none;
+            background: white;
+            color: black;
         }
 
         button {
@@ -78,7 +99,8 @@
             text-align: center;
             margin-top: 15px;
             text-decoration: none;
-            color: #ff6b6b;
+            color: white;
+            font-weight: bold;
         }
 
         .back:hover {
@@ -100,15 +122,14 @@
 
 <div class="row">
 
-   
     <div class="section">
         <h3>Ingredients</h3>
 
-        <input type="text" name="ingredients" placeholder="1">
-        <input type="text" name="ingredients" placeholder="2">
-        <input type="text" name="ingredients" placeholder="3">
-        <input type="text" name="ingredients" placeholder="4">
-        <input type="text" name="ingredients" placeholder="5">
+        <input type="text" name="ingredients" placeholder="Ingredient 1">
+        <input type="text" name="ingredients" placeholder="Ingredient 2">
+        <input type="text" name="ingredients" placeholder="Ingredient 3">
+        <input type="text" name="ingredients" placeholder="Ingredient 4">
+        <input type="text" name="ingredients" placeholder="Ingredient 5">
     </div>
 
   
@@ -125,8 +146,8 @@
         <h3>Recipe Image</h3>
         <input type="file" name="image">
 
-        <p style="font-size:12px; color:gray;">
-             Upload image
+        <p style="font-size:12px; color:#ddd;">
+            Upload image
         </p>
     </div>
 
@@ -138,7 +159,7 @@
 
 </form>
 
-
+<a href="/search" class="back"> Back to Search</a>
 
 </div>
 

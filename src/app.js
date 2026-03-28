@@ -2,6 +2,7 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const path = require('path');
 
+
 const recipeController = require('./controllers/recipeController');
 
 const app = express();
@@ -11,7 +12,6 @@ app.set('views', path.join(__dirname, '../views'));
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use('/uploads', express.static('uploads'));
-
 app.use('/', recipeController);
 
 app.listen(3000, () => {
