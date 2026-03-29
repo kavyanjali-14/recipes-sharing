@@ -1,10 +1,15 @@
 const { Sequelize, DataTypes } = require('sequelize');
 
-const sequelize = new Sequelize('recipe_db', 'root', 'kavya@2006', {
-    host: 'localhost',
-    dialect: 'mysql',
-    logging: false
-});
+const sequelize = new Sequelize(
+    process.env.DB_NAME,
+    process.env.DB_USER,
+    process.env.DB_PASSWORD,
+    {
+        host: process.env.DB_HOST,   // ✅ FIXED
+        dialect: 'mysql',
+        logging: false
+    }
+);
 
 const Recipe = sequelize.define('Recipe', {
     title: DataTypes.STRING,
@@ -15,8 +20,8 @@ const Recipe = sequelize.define('Recipe', {
     tableName: 'recipes'
 });
 
-sequelize.sync()  
+sequelize.sync()
     .then(() => console.log("Table created correctly"))
-    .catch(err => console.error(err));
+    .catch(err => console.error("DB Error:", err));
 
 module.exports = { Recipe };

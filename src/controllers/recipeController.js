@@ -29,8 +29,19 @@ router.get('/search', async (req, res) => {
 });
 
 router.get('/recipe/:id', async (req, res) => {
-    const recipe = await service.getById(req.params.id);
-    res.render('recipe', { recipe });
+    try {
+        const recipe = await service.getById(req.params.id);
+
+        if (!recipe) {
+            return res.status(404).send("Recipe not found");  // ✅ FIX
+        }
+
+        res.render('recipe', { recipe });
+
+    } catch (error) {
+        console.error("Error fetching recipe:", error);
+        res.status(500).send("Internal Server Error");
+    }
 });
 
 router.get('/upload', (req, res) => {
@@ -43,7 +54,7 @@ router.post('/upload', upload.single('image'), async (req, res) => {
         ? req.body.ingredients.join(', ')
         : req.body.ingredients;
 
-    const instructions = req.body.instructions.replace(/\n/g, ' '); 
+    const instructions = req.body.instructions.replace(/\n/g, ' ').trim();
 
     const data = {
         title: req.body.title,
